@@ -45,9 +45,11 @@ type EstablishmentUpserted struct {
 	NodeId *UnionNullString `json:"nodeId"`
 
 	NodeOutsidePolygon bool `json:"nodeOutsidePolygon"`
+
+	GeographicLevels *UnionNullMapString `json:"geographicLevels"`
 }
 
-const EstablishmentUpsertedAvroCRC64Fingerprint = "9\xad\xe9-\xb8\xd9T/"
+const EstablishmentUpsertedAvroCRC64Fingerprint = "ˊ+\xbf3H\xab\xb4"
 
 func NewEstablishmentUpserted() EstablishmentUpserted {
 	r := EstablishmentUpserted{}
@@ -60,6 +62,7 @@ func NewEstablishmentUpserted() EstablishmentUpserted {
 	r.CircuitId = nil
 	r.NodeId = nil
 	r.NodeOutsidePolygon = false
+	r.GeographicLevels = nil
 	return r
 }
 
@@ -144,6 +147,10 @@ func writeEstablishmentUpserted(r EstablishmentUpserted, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullMapString(r.GeographicLevels, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -152,7 +159,7 @@ func (r EstablishmentUpserted) Serialize(w io.Writer) error {
 }
 
 func (r EstablishmentUpserted) Schema() string {
-	return "{\"fields\":[{\"name\":\"metadata\",\"type\":{\"fields\":[{\"name\":\"eventId\",\"type\":\"string\"},{\"name\":\"eventType\",\"type\":\"string\"},{\"name\":\"eventVersion\",\"type\":\"int\"},{\"name\":\"occurredAtUtc\",\"type\":\"string\"},{\"name\":\"sourceService\",\"type\":\"string\"},{\"default\":null,\"name\":\"sourceVersion\",\"type\":[\"null\",\"long\"]},{\"default\":null,\"name\":\"isDeleted\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"correlationId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"environmentId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"epoch\",\"type\":[\"null\",\"int\"]}],\"name\":\"EventMetadata\",\"type\":\"record\"}},{\"name\":\"establishmentId\",\"type\":\"string\"},{\"name\":\"electionId\",\"type\":\"string\"},{\"name\":\"externalCode\",\"type\":\"string\"},{\"name\":\"name\",\"type\":\"string\"},{\"default\":null,\"name\":\"address\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"latitude\",\"type\":[\"null\",\"double\"]},{\"default\":null,\"name\":\"longitude\",\"type\":[\"null\",\"double\"]},{\"default\":null,\"name\":\"districtId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"circuitId\",\"type\":[\"null\",\"string\"]},{\"name\":\"totalVoters\",\"type\":\"int\"},{\"name\":\"requiredStaff\",\"type\":\"int\"},{\"default\":null,\"name\":\"nodeId\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"nodeOutsidePolygon\",\"type\":\"boolean\"}],\"name\":\"Andreani.EleccionesGla.Events.Record.EstablishmentUpserted\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"metadata\",\"type\":{\"fields\":[{\"name\":\"eventId\",\"type\":\"string\"},{\"name\":\"eventType\",\"type\":\"string\"},{\"name\":\"eventVersion\",\"type\":\"int\"},{\"name\":\"occurredAtUtc\",\"type\":\"string\"},{\"name\":\"sourceService\",\"type\":\"string\"},{\"default\":null,\"name\":\"sourceVersion\",\"type\":[\"null\",\"long\"]},{\"default\":null,\"name\":\"isDeleted\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"correlationId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"environmentId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"epoch\",\"type\":[\"null\",\"int\"]}],\"name\":\"EventMetadata\",\"type\":\"record\"}},{\"name\":\"establishmentId\",\"type\":\"string\"},{\"name\":\"electionId\",\"type\":\"string\"},{\"name\":\"externalCode\",\"type\":\"string\"},{\"name\":\"name\",\"type\":\"string\"},{\"default\":null,\"name\":\"address\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"latitude\",\"type\":[\"null\",\"double\"]},{\"default\":null,\"name\":\"longitude\",\"type\":[\"null\",\"double\"]},{\"default\":null,\"name\":\"districtId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"circuitId\",\"type\":[\"null\",\"string\"]},{\"name\":\"totalVoters\",\"type\":\"int\"},{\"name\":\"requiredStaff\",\"type\":\"int\"},{\"default\":null,\"name\":\"nodeId\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"nodeOutsidePolygon\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"geographicLevels\",\"type\":[\"null\",{\"type\":\"map\",\"values\":\"string\"}]}],\"name\":\"Andreani.EleccionesGla.Events.Record.EstablishmentUpserted\",\"type\":\"record\"}"
 }
 
 func (r EstablishmentUpserted) SchemaName() string {
@@ -236,6 +243,10 @@ func (r *EstablishmentUpserted) Get(i int) types.Field {
 
 		return w
 
+	case 14:
+		r.GeographicLevels = NewUnionNullMapString()
+
+		return r.GeographicLevels
 	}
 	panic("Unknown field index")
 }
@@ -263,6 +274,9 @@ func (r *EstablishmentUpserted) SetDefault(i int) {
 	case 13:
 		r.NodeOutsidePolygon = false
 		return
+	case 14:
+		r.GeographicLevels = nil
+		return
 	}
 	panic("Unknown field index")
 }
@@ -286,6 +300,9 @@ func (r *EstablishmentUpserted) NullField(i int) {
 		return
 	case 12:
 		r.NodeId = nil
+		return
+	case 14:
+		r.GeographicLevels = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -356,6 +373,10 @@ func (r EstablishmentUpserted) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["nodeOutsidePolygon"], err = json.Marshal(r.NodeOutsidePolygon)
+	if err != nil {
+		return nil, err
+	}
+	output["geographicLevels"], err = json.Marshal(r.GeographicLevels)
 	if err != nil {
 		return nil, err
 	}
@@ -576,6 +597,22 @@ func (r *EstablishmentUpserted) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		r.NodeOutsidePolygon = false
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["geographicLevels"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.GeographicLevels); err != nil {
+			return err
+		}
+	} else {
+		r.GeographicLevels = NewUnionNullMapString()
+
+		r.GeographicLevels = nil
 	}
 	return nil
 }

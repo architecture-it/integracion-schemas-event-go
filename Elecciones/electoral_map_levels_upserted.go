@@ -27,9 +27,11 @@ type ElectoralMapLevelsUpserted struct {
 	DistrictLabel *UnionNullString `json:"districtLabel"`
 
 	CircuitLabel *UnionNullString `json:"circuitLabel"`
+
+	Levels *UnionNullArrayString `json:"levels"`
 }
 
-const ElectoralMapLevelsUpsertedAvroCRC64Fingerprint = "@\xfc`:O\xa2\xf5\x9a"
+const ElectoralMapLevelsUpsertedAvroCRC64Fingerprint = "\xae\x02\xc4\xf8\xe0\xb4y\x9b"
 
 func NewElectoralMapLevelsUpserted() ElectoralMapLevelsUpserted {
 	r := ElectoralMapLevelsUpserted{}
@@ -37,6 +39,7 @@ func NewElectoralMapLevelsUpserted() ElectoralMapLevelsUpserted {
 
 	r.DistrictLabel = nil
 	r.CircuitLabel = nil
+	r.Levels = nil
 	return r
 }
 
@@ -85,6 +88,10 @@ func writeElectoralMapLevelsUpserted(r ElectoralMapLevelsUpserted, w io.Writer) 
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullArrayString(r.Levels, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -93,7 +100,7 @@ func (r ElectoralMapLevelsUpserted) Serialize(w io.Writer) error {
 }
 
 func (r ElectoralMapLevelsUpserted) Schema() string {
-	return "{\"fields\":[{\"name\":\"metadata\",\"type\":{\"fields\":[{\"name\":\"eventId\",\"type\":\"string\"},{\"name\":\"eventType\",\"type\":\"string\"},{\"name\":\"eventVersion\",\"type\":\"int\"},{\"name\":\"occurredAtUtc\",\"type\":\"string\"},{\"name\":\"sourceService\",\"type\":\"string\"},{\"default\":null,\"name\":\"sourceVersion\",\"type\":[\"null\",\"long\"]},{\"default\":null,\"name\":\"isDeleted\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"correlationId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"environmentId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"epoch\",\"type\":[\"null\",\"int\"]}],\"name\":\"EventMetadata\",\"type\":\"record\"}},{\"name\":\"electoralMapConfigId\",\"type\":\"string\"},{\"name\":\"electionId\",\"type\":\"string\"},{\"default\":null,\"name\":\"districtLabel\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"circuitLabel\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.EleccionesGla.Events.Record.ElectoralMapLevelsUpserted\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"metadata\",\"type\":{\"fields\":[{\"name\":\"eventId\",\"type\":\"string\"},{\"name\":\"eventType\",\"type\":\"string\"},{\"name\":\"eventVersion\",\"type\":\"int\"},{\"name\":\"occurredAtUtc\",\"type\":\"string\"},{\"name\":\"sourceService\",\"type\":\"string\"},{\"default\":null,\"name\":\"sourceVersion\",\"type\":[\"null\",\"long\"]},{\"default\":null,\"name\":\"isDeleted\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"correlationId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"environmentId\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"epoch\",\"type\":[\"null\",\"int\"]}],\"name\":\"EventMetadata\",\"type\":\"record\"}},{\"name\":\"electoralMapConfigId\",\"type\":\"string\"},{\"name\":\"electionId\",\"type\":\"string\"},{\"default\":null,\"name\":\"districtLabel\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"circuitLabel\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"levels\",\"type\":[\"null\",{\"items\":\"string\",\"type\":\"array\"}]}],\"name\":\"Andreani.EleccionesGla.Events.Record.ElectoralMapLevelsUpserted\",\"type\":\"record\"}"
 }
 
 func (r ElectoralMapLevelsUpserted) SchemaName() string {
@@ -136,6 +143,10 @@ func (r *ElectoralMapLevelsUpserted) Get(i int) types.Field {
 		r.CircuitLabel = NewUnionNullString()
 
 		return r.CircuitLabel
+	case 5:
+		r.Levels = NewUnionNullArrayString()
+
+		return r.Levels
 	}
 	panic("Unknown field index")
 }
@@ -148,6 +159,9 @@ func (r *ElectoralMapLevelsUpserted) SetDefault(i int) {
 	case 4:
 		r.CircuitLabel = nil
 		return
+	case 5:
+		r.Levels = nil
+		return
 	}
 	panic("Unknown field index")
 }
@@ -159,6 +173,9 @@ func (r *ElectoralMapLevelsUpserted) NullField(i int) {
 		return
 	case 4:
 		r.CircuitLabel = nil
+		return
+	case 5:
+		r.Levels = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -193,6 +210,10 @@ func (r ElectoralMapLevelsUpserted) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["circuitLabel"], err = json.Marshal(r.CircuitLabel)
+	if err != nil {
+		return nil, err
+	}
+	output["levels"], err = json.Marshal(r.Levels)
 	if err != nil {
 		return nil, err
 	}
@@ -279,6 +300,22 @@ func (r *ElectoralMapLevelsUpserted) UnmarshalJSON(data []byte) error {
 		r.CircuitLabel = NewUnionNullString()
 
 		r.CircuitLabel = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["levels"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Levels); err != nil {
+			return err
+		}
+	} else {
+		r.Levels = NewUnionNullArrayString()
+
+		r.Levels = nil
 	}
 	return nil
 }
