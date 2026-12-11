@@ -56,10 +56,12 @@ type AltaSubPropietarioSolicitada struct {
 
 	Departamento *UnionNullString `json:"departamento"`
 
+	Cuit *UnionNullString `json:"cuit"`
+
 	Topic string `json:"Topic"`
 }
 
-const AltaSubPropietarioSolicitadaAvroCRC64Fingerprint = "\x81\x8e\xbf\xac\\':Z"
+const AltaSubPropietarioSolicitadaAvroCRC64Fingerprint = "$\x96\xeb\xecȭf+"
 
 func NewAltaSubPropietarioSolicitada() AltaSubPropietarioSolicitada {
 	r := AltaSubPropietarioSolicitada{}
@@ -79,6 +81,7 @@ func NewAltaSubPropietarioSolicitada() AltaSubPropietarioSolicitada {
 	r.Telefono = nil
 	r.Piso = nil
 	r.Departamento = nil
+	r.Cuit = nil
 	r.Topic = "Almacen/Solicitudes/AltaSubPropietarioSolicitada"
 	return r
 }
@@ -184,6 +187,10 @@ func writeAltaSubPropietarioSolicitada(r AltaSubPropietarioSolicitada, w io.Writ
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullString(r.Cuit, w)
+	if err != nil {
+		return err
+	}
 	err = vm.WriteString(r.Topic, w)
 	if err != nil {
 		return err
@@ -196,7 +203,7 @@ func (r AltaSubPropietarioSolicitada) Serialize(w io.Writer) error {
 }
 
 func (r AltaSubPropietarioSolicitada) Schema() string {
-	return "{\"fields\":[{\"name\":\"instancia\",\"type\":\"string\"},{\"name\":\"almacen\",\"type\":\"string\"},{\"name\":\"razonSocial\",\"type\":\"string\"},{\"default\":null,\"name\":\"condicionImpositiva\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"condiciones\",\"type\":[\"null\",{\"fields\":[{\"default\":[],\"name\":\"condicionesSeleccionadas\",\"type\":{\"items\":\"string\",\"type\":\"array\"}},{\"default\":false,\"name\":\"todoElCatalogoEsIncompatible\",\"type\":\"boolean\"},{\"default\":false,\"name\":\"aceptaEmbalarProductosFragiles\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"medidasProductosAptas\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"requiereGestionNumeroSerie\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"requiereAlmacenamientoEspecial\",\"type\":[\"null\",\"string\"]}],\"name\":\"CondicionesSubpropietario\",\"type\":\"record\"}]},{\"default\":false,\"name\":\"cumpleCondiciones\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"calle\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"numero\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"codigoPostal\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"localidad\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"provincia\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"pais\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"nombreFantasia\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"email\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"piso\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"departamento\",\"type\":[\"null\",\"string\"]},{\"default\":\"Almacen/Solicitudes/AltaSubPropietarioSolicitada\",\"name\":\"Topic\",\"type\":\"string\"}],\"name\":\"Andreani.AltaSubPropietario.Events.Record.AltaSubPropietarioSolicitada\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"instancia\",\"type\":\"string\"},{\"name\":\"almacen\",\"type\":\"string\"},{\"name\":\"razonSocial\",\"type\":\"string\"},{\"default\":null,\"name\":\"condicionImpositiva\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"condiciones\",\"type\":[\"null\",{\"fields\":[{\"default\":[],\"name\":\"condicionesSeleccionadas\",\"type\":{\"items\":\"string\",\"type\":\"array\"}},{\"default\":false,\"name\":\"todoElCatalogoEsIncompatible\",\"type\":\"boolean\"},{\"default\":false,\"name\":\"aceptaEmbalarProductosFragiles\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"medidasProductosAptas\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"requiereGestionNumeroSerie\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"requiereAlmacenamientoEspecial\",\"type\":[\"null\",\"string\"]}],\"name\":\"CondicionesSubpropietario\",\"type\":\"record\"}]},{\"default\":false,\"name\":\"cumpleCondiciones\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"calle\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"numero\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"codigoPostal\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"localidad\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"provincia\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"pais\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"nombreFantasia\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"email\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"piso\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"departamento\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"cuit\",\"type\":[\"null\",\"string\"]},{\"default\":\"Almacen/Solicitudes/AltaSubPropietarioSolicitada\",\"name\":\"Topic\",\"type\":\"string\"}],\"name\":\"Andreani.AltaSubPropietario.Events.Record.AltaSubPropietarioSolicitada\",\"type\":\"record\"}"
 }
 
 func (r AltaSubPropietarioSolicitada) SchemaName() string {
@@ -295,6 +302,10 @@ func (r *AltaSubPropietarioSolicitada) Get(i int) types.Field {
 
 		return r.Departamento
 	case 19:
+		r.Cuit = NewUnionNullString()
+
+		return r.Cuit
+	case 20:
 		w := types.String{Target: &r.Topic}
 
 		return w
@@ -354,6 +365,9 @@ func (r *AltaSubPropietarioSolicitada) SetDefault(i int) {
 		r.Departamento = nil
 		return
 	case 19:
+		r.Cuit = nil
+		return
+	case 20:
 		r.Topic = "Almacen/Solicitudes/AltaSubPropietarioSolicitada"
 		return
 	}
@@ -406,6 +420,9 @@ func (r *AltaSubPropietarioSolicitada) NullField(i int) {
 		return
 	case 18:
 		r.Departamento = nil
+		return
+	case 19:
+		r.Cuit = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -498,6 +515,10 @@ func (r AltaSubPropietarioSolicitada) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["departamento"], err = json.Marshal(r.Departamento)
+	if err != nil {
+		return nil, err
+	}
+	output["cuit"], err = json.Marshal(r.Cuit)
 	if err != nil {
 		return nil, err
 	}
@@ -810,6 +831,22 @@ func (r *AltaSubPropietarioSolicitada) UnmarshalJSON(data []byte) error {
 		r.Departamento = NewUnionNullString()
 
 		r.Departamento = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["cuit"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Cuit); err != nil {
+			return err
+		}
+	} else {
+		r.Cuit = NewUnionNullString()
+
+		r.Cuit = nil
 	}
 	val = func() json.RawMessage {
 		if v, ok := fields["Topic"]; ok {
