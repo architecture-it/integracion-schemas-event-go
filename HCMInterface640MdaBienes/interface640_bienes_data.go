@@ -31,12 +31,15 @@ type Interface640BienesData struct {
 	FechaAlta string `json:"FechaAlta"`
 
 	Departamento string `json:"Departamento"`
+
+	LegajoLider *UnionNullString `json:"LegajoLider"`
 }
 
-const Interface640BienesDataAvroCRC64Fingerprint = "\xfc\x0f$Q\xcfᮉ"
+const Interface640BienesDataAvroCRC64Fingerprint = "3\x1f\xfb)\x0e`\xde\x15"
 
 func NewInterface640BienesData() Interface640BienesData {
 	r := Interface640BienesData{}
+	r.LegajoLider = nil
 	return r
 }
 
@@ -93,6 +96,10 @@ func writeInterface640BienesData(r Interface640BienesData, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullString(r.LegajoLider, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -101,7 +108,7 @@ func (r Interface640BienesData) Serialize(w io.Writer) error {
 }
 
 func (r Interface640BienesData) Schema() string {
-	return "{\"fields\":[{\"name\":\"Legajo\",\"type\":\"string\"},{\"name\":\"Dni\",\"type\":\"string\"},{\"name\":\"Nombre\",\"type\":\"string\"},{\"name\":\"Usuario\",\"type\":\"string\"},{\"name\":\"FechaBaja\",\"type\":\"string\"},{\"name\":\"FechaAlta\",\"type\":\"string\"},{\"name\":\"Departamento\",\"type\":\"string\"}],\"name\":\"Andreani.HCMInterface640MdaBienes.Events.Record.Interface640BienesData\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"Legajo\",\"type\":\"string\"},{\"name\":\"Dni\",\"type\":\"string\"},{\"name\":\"Nombre\",\"type\":\"string\"},{\"name\":\"Usuario\",\"type\":\"string\"},{\"name\":\"FechaBaja\",\"type\":\"string\"},{\"name\":\"FechaAlta\",\"type\":\"string\"},{\"name\":\"Departamento\",\"type\":\"string\"},{\"default\":null,\"name\":\"LegajoLider\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.HCMInterface640MdaBienes.Events.Record.Interface640BienesData\",\"type\":\"record\"}"
 }
 
 func (r Interface640BienesData) SchemaName() string {
@@ -154,18 +161,28 @@ func (r *Interface640BienesData) Get(i int) types.Field {
 
 		return w
 
+	case 7:
+		r.LegajoLider = NewUnionNullString()
+
+		return r.LegajoLider
 	}
 	panic("Unknown field index")
 }
 
 func (r *Interface640BienesData) SetDefault(i int) {
 	switch i {
+	case 7:
+		r.LegajoLider = nil
+		return
 	}
 	panic("Unknown field index")
 }
 
 func (r *Interface640BienesData) NullField(i int) {
 	switch i {
+	case 7:
+		r.LegajoLider = nil
+		return
 	}
 	panic("Not a nullable field index")
 }
@@ -207,6 +224,10 @@ func (r Interface640BienesData) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["Departamento"], err = json.Marshal(r.Departamento)
+	if err != nil {
+		return nil, err
+	}
+	output["LegajoLider"], err = json.Marshal(r.LegajoLider)
 	if err != nil {
 		return nil, err
 	}
@@ -317,6 +338,22 @@ func (r *Interface640BienesData) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		return fmt.Errorf("no value specified for Departamento")
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["LegajoLider"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.LegajoLider); err != nil {
+			return err
+		}
+	} else {
+		r.LegajoLider = NewUnionNullString()
+
+		r.LegajoLider = nil
 	}
 	return nil
 }
