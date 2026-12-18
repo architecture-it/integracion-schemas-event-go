@@ -31,9 +31,13 @@ type OnboardingTelefonoCompletedEvent struct {
 	UsuarioEmail string `json:"UsuarioEmail"`
 
 	Origen *UnionNullOrigenIntegracion `json:"Origen"`
+
+	TelefonoNumero string `json:"TelefonoNumero"`
+
+	TelefonoCodigoArea string `json:"TelefonoCodigoArea"`
 }
 
-const OnboardingTelefonoCompletedEventAvroCRC64Fingerprint = "y\x19b\xff\x1b|\xb7\x1e"
+const OnboardingTelefonoCompletedEventAvroCRC64Fingerprint = "\x1c\x9a\xa0\xa0\x98T6g"
 
 func NewOnboardingTelefonoCompletedEvent() OnboardingTelefonoCompletedEvent {
 	r := OnboardingTelefonoCompletedEvent{}
@@ -93,6 +97,14 @@ func writeOnboardingTelefonoCompletedEvent(r OnboardingTelefonoCompletedEvent, w
 	if err != nil {
 		return err
 	}
+	err = vm.WriteString(r.TelefonoNumero, w)
+	if err != nil {
+		return err
+	}
+	err = vm.WriteString(r.TelefonoCodigoArea, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -101,7 +113,7 @@ func (r OnboardingTelefonoCompletedEvent) Serialize(w io.Writer) error {
 }
 
 func (r OnboardingTelefonoCompletedEvent) Schema() string {
-	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingTelefonoCompletedEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]},{\"name\":\"TelefonoNumero\",\"type\":\"string\"},{\"name\":\"TelefonoCodigoArea\",\"type\":\"string\"}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingTelefonoCompletedEvent\",\"type\":\"record\"}"
 }
 
 func (r OnboardingTelefonoCompletedEvent) SchemaName() string {
@@ -152,6 +164,16 @@ func (r *OnboardingTelefonoCompletedEvent) Get(i int) types.Field {
 		r.Origen = NewUnionNullOrigenIntegracion()
 
 		return r.Origen
+	case 7:
+		w := types.String{Target: &r.TelefonoNumero}
+
+		return w
+
+	case 8:
+		w := types.String{Target: &r.TelefonoCodigoArea}
+
+		return w
+
 	}
 	panic("Unknown field index")
 }
@@ -213,6 +235,14 @@ func (r OnboardingTelefonoCompletedEvent) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["Origen"], err = json.Marshal(r.Origen)
+	if err != nil {
+		return nil, err
+	}
+	output["TelefonoNumero"], err = json.Marshal(r.TelefonoNumero)
+	if err != nil {
+		return nil, err
+	}
+	output["TelefonoCodigoArea"], err = json.Marshal(r.TelefonoCodigoArea)
 	if err != nil {
 		return nil, err
 	}
@@ -323,6 +353,34 @@ func (r *OnboardingTelefonoCompletedEvent) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		return fmt.Errorf("no value specified for Origen")
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["TelefonoNumero"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.TelefonoNumero); err != nil {
+			return err
+		}
+	} else {
+		return fmt.Errorf("no value specified for TelefonoNumero")
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["TelefonoCodigoArea"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.TelefonoCodigoArea); err != nil {
+			return err
+		}
+	} else {
+		return fmt.Errorf("no value specified for TelefonoCodigoArea")
 	}
 	return nil
 }

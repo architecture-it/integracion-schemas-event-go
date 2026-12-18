@@ -31,9 +31,11 @@ type OnboardingDniCompletedEvent struct {
 	UsuarioEmail string `json:"UsuarioEmail"`
 
 	Origen *UnionNullOrigenIntegracion `json:"Origen"`
+
+	DocumentoNumero string `json:"DocumentoNumero"`
 }
 
-const OnboardingDniCompletedEventAvroCRC64Fingerprint = "\xfe4\x90I\xe3\x94\xe3\x9d"
+const OnboardingDniCompletedEventAvroCRC64Fingerprint = "\xea\x9dS\x13\xd1\xffa\x1a"
 
 func NewOnboardingDniCompletedEvent() OnboardingDniCompletedEvent {
 	r := OnboardingDniCompletedEvent{}
@@ -93,6 +95,10 @@ func writeOnboardingDniCompletedEvent(r OnboardingDniCompletedEvent, w io.Writer
 	if err != nil {
 		return err
 	}
+	err = vm.WriteString(r.DocumentoNumero, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -101,7 +107,7 @@ func (r OnboardingDniCompletedEvent) Serialize(w io.Writer) error {
 }
 
 func (r OnboardingDniCompletedEvent) Schema() string {
-	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingDniCompletedEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]},{\"name\":\"DocumentoNumero\",\"type\":\"string\"}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingDniCompletedEvent\",\"type\":\"record\"}"
 }
 
 func (r OnboardingDniCompletedEvent) SchemaName() string {
@@ -152,6 +158,11 @@ func (r *OnboardingDniCompletedEvent) Get(i int) types.Field {
 		r.Origen = NewUnionNullOrigenIntegracion()
 
 		return r.Origen
+	case 7:
+		w := types.String{Target: &r.DocumentoNumero}
+
+		return w
+
 	}
 	panic("Unknown field index")
 }
@@ -213,6 +224,10 @@ func (r OnboardingDniCompletedEvent) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["Origen"], err = json.Marshal(r.Origen)
+	if err != nil {
+		return nil, err
+	}
+	output["DocumentoNumero"], err = json.Marshal(r.DocumentoNumero)
 	if err != nil {
 		return nil, err
 	}
@@ -323,6 +338,20 @@ func (r *OnboardingDniCompletedEvent) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		return fmt.Errorf("no value specified for Origen")
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["DocumentoNumero"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.DocumentoNumero); err != nil {
+			return err
+		}
+	} else {
+		return fmt.Errorf("no value specified for DocumentoNumero")
 	}
 	return nil
 }
