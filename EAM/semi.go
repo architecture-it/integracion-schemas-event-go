@@ -23,15 +23,27 @@ type Semi struct {
 	Estado *UnionNullString `json:"Estado"`
 
 	Operacion *UnionNullString `json:"Operacion"`
+
+	Organizacion *UnionNullString `json:"Organizacion"`
+
+	Patente *UnionNullString `json:"Patente"`
+
+	Clase *UnionNullString `json:"Clase"`
+
+	Categoria *UnionNullString `json:"Categoria"`
 }
 
-const SemiAvroCRC64Fingerprint = "\xf3ܬR\x19\x1c\xe5\xe6"
+const SemiAvroCRC64Fingerprint = "pG\xde\xc1\xbc\xad\xae\x12"
 
 func NewSemi() Semi {
 	r := Semi{}
 	r.Codigo = nil
 	r.Estado = nil
 	r.Operacion = nil
+	r.Organizacion = nil
+	r.Patente = nil
+	r.Clase = nil
+	r.Categoria = nil
 	return r
 }
 
@@ -72,6 +84,22 @@ func writeSemi(r Semi, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullString(r.Organizacion, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.Patente, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.Clase, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.Categoria, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -80,7 +108,7 @@ func (r Semi) Serialize(w io.Writer) error {
 }
 
 func (r Semi) Schema() string {
-	return "{\"fields\":[{\"default\":null,\"name\":\"Codigo\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Estado\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Operacion\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.EAM.Events.GestionGomeria.Semi\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"default\":null,\"name\":\"Codigo\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Estado\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Operacion\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Organizacion\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Patente\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Clase\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Categoria\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.EAM.Events.GestionGomeria.Semi\",\"type\":\"record\"}"
 }
 
 func (r Semi) SchemaName() string {
@@ -110,6 +138,22 @@ func (r *Semi) Get(i int) types.Field {
 		r.Operacion = NewUnionNullString()
 
 		return r.Operacion
+	case 3:
+		r.Organizacion = NewUnionNullString()
+
+		return r.Organizacion
+	case 4:
+		r.Patente = NewUnionNullString()
+
+		return r.Patente
+	case 5:
+		r.Clase = NewUnionNullString()
+
+		return r.Clase
+	case 6:
+		r.Categoria = NewUnionNullString()
+
+		return r.Categoria
 	}
 	panic("Unknown field index")
 }
@@ -125,6 +169,18 @@ func (r *Semi) SetDefault(i int) {
 	case 2:
 		r.Operacion = nil
 		return
+	case 3:
+		r.Organizacion = nil
+		return
+	case 4:
+		r.Patente = nil
+		return
+	case 5:
+		r.Clase = nil
+		return
+	case 6:
+		r.Categoria = nil
+		return
 	}
 	panic("Unknown field index")
 }
@@ -139,6 +195,18 @@ func (r *Semi) NullField(i int) {
 		return
 	case 2:
 		r.Operacion = nil
+		return
+	case 3:
+		r.Organizacion = nil
+		return
+	case 4:
+		r.Patente = nil
+		return
+	case 5:
+		r.Clase = nil
+		return
+	case 6:
+		r.Categoria = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -165,6 +233,22 @@ func (r Semi) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["Operacion"], err = json.Marshal(r.Operacion)
+	if err != nil {
+		return nil, err
+	}
+	output["Organizacion"], err = json.Marshal(r.Organizacion)
+	if err != nil {
+		return nil, err
+	}
+	output["Patente"], err = json.Marshal(r.Patente)
+	if err != nil {
+		return nil, err
+	}
+	output["Clase"], err = json.Marshal(r.Clase)
+	if err != nil {
+		return nil, err
+	}
+	output["Categoria"], err = json.Marshal(r.Categoria)
 	if err != nil {
 		return nil, err
 	}
@@ -225,6 +309,70 @@ func (r *Semi) UnmarshalJSON(data []byte) error {
 		r.Operacion = NewUnionNullString()
 
 		r.Operacion = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Organizacion"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Organizacion); err != nil {
+			return err
+		}
+	} else {
+		r.Organizacion = NewUnionNullString()
+
+		r.Organizacion = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Patente"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Patente); err != nil {
+			return err
+		}
+	} else {
+		r.Patente = NewUnionNullString()
+
+		r.Patente = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Clase"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Clase); err != nil {
+			return err
+		}
+	} else {
+		r.Clase = NewUnionNullString()
+
+		r.Clase = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Categoria"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Categoria); err != nil {
+			return err
+		}
+	} else {
+		r.Categoria = NewUnionNullString()
+
+		r.Categoria = nil
 	}
 	return nil
 }

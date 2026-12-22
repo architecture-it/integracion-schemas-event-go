@@ -21,7 +21,7 @@ type GestionGomeriaSemi struct {
 	Semi Semi `json:"Semi"`
 }
 
-const GestionGomeriaSemiAvroCRC64Fingerprint = "\xbd\xdd+4\xc9\xe1\x0f\t"
+const GestionGomeriaSemiAvroCRC64Fingerprint = "P\xf1\xbbQ~%/\xf5"
 
 func NewGestionGomeriaSemi() GestionGomeriaSemi {
 	r := GestionGomeriaSemi{}
@@ -67,7 +67,7 @@ func (r GestionGomeriaSemi) Serialize(w io.Writer) error {
 }
 
 func (r GestionGomeriaSemi) Schema() string {
-	return "{\"fields\":[{\"name\":\"Semi\",\"type\":{\"fields\":[{\"default\":null,\"name\":\"Codigo\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Estado\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Operacion\",\"type\":[\"null\",\"string\"]}],\"name\":\"Semi\",\"namespace\":\"Andreani.EAM.Events.GestionGomeria\",\"type\":\"record\"}}],\"name\":\"Andreani.EAM.Events.Record.GestionGomeriaSemi\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"Semi\",\"type\":{\"fields\":[{\"default\":null,\"name\":\"Codigo\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Estado\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Operacion\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Organizacion\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Patente\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Clase\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Categoria\",\"type\":[\"null\",\"string\"]}],\"name\":\"Semi\",\"namespace\":\"Andreani.EAM.Events.GestionGomeria\",\"type\":\"record\"}}],\"name\":\"Andreani.EAM.Events.Record.GestionGomeriaSemi\",\"type\":\"record\"}"
 }
 
 func (r GestionGomeriaSemi) SchemaName() string {
