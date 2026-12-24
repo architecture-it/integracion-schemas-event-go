@@ -84,7 +84,7 @@ func DeserializeUnionNullOnboardingClienteCreatedEventFromSchema(r io.Reader, sc
 }
 
 func (r *UnionNullOnboardingClienteCreatedEvent) Schema() string {
-	return "[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"OnboardingClienteCreatedEvent\",\"type\":\"record\"}]"
+	return "[\"null\",{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"OnboardingClienteCreatedEvent\",\"type\":\"record\"}]"
 }
 
 func (_ *UnionNullOnboardingClienteCreatedEvent) SetBoolean(v bool)   { panic("Unsupported operation") }

@@ -18,29 +18,36 @@ import (
 var _ = fmt.Printf
 
 type OnboardingClienteMigratedEvent struct {
-	OcurridoEn int64 `json:"OcurridoEn"`
-
-	PasoNombre PasoNombre `json:"PasoNombre"`
-
-	PasoId *UnionNullInt `json:"PasoId"`
+	TimeStamp int64 `json:"TimeStamp"`
 
 	ClienteId string `json:"ClienteId"`
 
 	UsuarioId string `json:"UsuarioId"`
 
-	UsuarioEmail string `json:"UsuarioEmail"`
-
 	TipoClienteAnterior TipoCliente `json:"TipoClienteAnterior"`
 
 	TipoClienteNuevo TipoCliente `json:"TipoClienteNuevo"`
 
-	FechaMigracion int64 `json:"FechaMigracion"`
+	Origen *UnionNullOrigenIntegracion `json:"Origen"`
+
+	Emprendimiento *UnionNullOnboardingEmprendimiento `json:"Emprendimiento"`
+
+	Cuit *UnionNullString `json:"Cuit"`
+
+	UsuarioIndicoNoTenerCUIT bool `json:"UsuarioIndicoNoTenerCUIT"`
+
+	Documento *UnionNullString `json:"Documento"`
 }
 
-const OnboardingClienteMigratedEventAvroCRC64Fingerprint = "5R\xcb;\u05fd\xab\x11"
+const OnboardingClienteMigratedEventAvroCRC64Fingerprint = "F*\xdbN^9\x976"
 
 func NewOnboardingClienteMigratedEvent() OnboardingClienteMigratedEvent {
 	r := OnboardingClienteMigratedEvent{}
+	r.Origen = nil
+	r.Emprendimiento = nil
+	r.Cuit = nil
+	r.UsuarioIndicoNoTenerCUIT = false
+	r.Documento = nil
 	return r
 }
 
@@ -69,15 +76,7 @@ func DeserializeOnboardingClienteMigratedEventFromSchema(r io.Reader, schema str
 
 func writeOnboardingClienteMigratedEvent(r OnboardingClienteMigratedEvent, w io.Writer) error {
 	var err error
-	err = vm.WriteLong(r.OcurridoEn, w)
-	if err != nil {
-		return err
-	}
-	err = writePasoNombre(r.PasoNombre, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullInt(r.PasoId, w)
+	err = vm.WriteLong(r.TimeStamp, w)
 	if err != nil {
 		return err
 	}
@@ -89,10 +88,6 @@ func writeOnboardingClienteMigratedEvent(r OnboardingClienteMigratedEvent, w io.
 	if err != nil {
 		return err
 	}
-	err = vm.WriteString(r.UsuarioEmail, w)
-	if err != nil {
-		return err
-	}
 	err = writeTipoCliente(r.TipoClienteAnterior, w)
 	if err != nil {
 		return err
@@ -101,7 +96,23 @@ func writeOnboardingClienteMigratedEvent(r OnboardingClienteMigratedEvent, w io.
 	if err != nil {
 		return err
 	}
-	err = vm.WriteLong(r.FechaMigracion, w)
+	err = writeUnionNullOrigenIntegracion(r.Origen, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullOnboardingEmprendimiento(r.Emprendimiento, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.Cuit, w)
+	if err != nil {
+		return err
+	}
+	err = vm.WriteBool(r.UsuarioIndicoNoTenerCUIT, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.Documento, w)
 	if err != nil {
 		return err
 	}
@@ -113,7 +124,7 @@ func (r OnboardingClienteMigratedEvent) Serialize(w io.Writer) error {
 }
 
 func (r OnboardingClienteMigratedEvent) Schema() string {
-	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoClienteAnterior\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}},{\"name\":\"TipoClienteNuevo\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"FechaMigracion\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingClienteMigratedEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"TipoClienteAnterior\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}},{\"name\":\"TipoClienteNuevo\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"default\":null,\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]},{\"default\":null,\"name\":\"Emprendimiento\",\"type\":[\"null\",{\"fields\":[{\"name\":\"NombreEmprendimiento\",\"type\":\"string\"},{\"name\":\"ActividadId\",\"type\":\"int\"},{\"name\":\"CanalesVenta\",\"type\":{\"items\":{\"fields\":[{\"name\":\"CanalVentaId\",\"type\":\"int\"},{\"name\":\"NombreCanalVenta\",\"type\":\"string\"},{\"name\":\"IntegracionId\",\"type\":[\"null\",\"int\"]}],\"name\":\"CanalVentaItem\",\"type\":\"record\"},\"type\":\"array\"}}],\"name\":\"OnboardingEmprendimiento\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"Cuit\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"UsuarioIndicoNoTenerCUIT\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"Documento\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingClienteMigratedEvent\",\"type\":\"record\"}"
 }
 
 func (r OnboardingClienteMigratedEvent) SchemaName() string {
@@ -132,63 +143,89 @@ func (_ OnboardingClienteMigratedEvent) SetUnionElem(v int64) { panic("Unsupport
 func (r *OnboardingClienteMigratedEvent) Get(i int) types.Field {
 	switch i {
 	case 0:
-		w := types.Long{Target: &r.OcurridoEn}
+		w := types.Long{Target: &r.TimeStamp}
 
 		return w
 
 	case 1:
-		w := PasoNombreWrapper{Target: &r.PasoNombre}
-
-		return w
-
-	case 2:
-		r.PasoId = NewUnionNullInt()
-
-		return r.PasoId
-	case 3:
 		w := types.String{Target: &r.ClienteId}
 
 		return w
 
-	case 4:
+	case 2:
 		w := types.String{Target: &r.UsuarioId}
 
 		return w
 
-	case 5:
-		w := types.String{Target: &r.UsuarioEmail}
-
-		return w
-
-	case 6:
+	case 3:
 		w := TipoClienteWrapper{Target: &r.TipoClienteAnterior}
 
 		return w
 
-	case 7:
+	case 4:
 		w := TipoClienteWrapper{Target: &r.TipoClienteNuevo}
 
 		return w
 
+	case 5:
+		r.Origen = NewUnionNullOrigenIntegracion()
+
+		return r.Origen
+	case 6:
+		r.Emprendimiento = NewUnionNullOnboardingEmprendimiento()
+
+		return r.Emprendimiento
+	case 7:
+		r.Cuit = NewUnionNullString()
+
+		return r.Cuit
 	case 8:
-		w := types.Long{Target: &r.FechaMigracion}
+		w := types.Boolean{Target: &r.UsuarioIndicoNoTenerCUIT}
 
 		return w
 
+	case 9:
+		r.Documento = NewUnionNullString()
+
+		return r.Documento
 	}
 	panic("Unknown field index")
 }
 
 func (r *OnboardingClienteMigratedEvent) SetDefault(i int) {
 	switch i {
+	case 5:
+		r.Origen = nil
+		return
+	case 6:
+		r.Emprendimiento = nil
+		return
+	case 7:
+		r.Cuit = nil
+		return
+	case 8:
+		r.UsuarioIndicoNoTenerCUIT = false
+		return
+	case 9:
+		r.Documento = nil
+		return
 	}
 	panic("Unknown field index")
 }
 
 func (r *OnboardingClienteMigratedEvent) NullField(i int) {
 	switch i {
-	case 2:
-		r.PasoId = nil
+	case 5:
+		r.Origen = nil
+		return
+	case 6:
+		r.Emprendimiento = nil
+		return
+	case 7:
+		r.Cuit = nil
+		return
+	case 9:
+		r.Documento = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -208,15 +245,7 @@ func (_ OnboardingClienteMigratedEvent) AvroCRC64Fingerprint() []byte {
 func (r OnboardingClienteMigratedEvent) MarshalJSON() ([]byte, error) {
 	var err error
 	output := make(map[string]json.RawMessage)
-	output["OcurridoEn"], err = json.Marshal(r.OcurridoEn)
-	if err != nil {
-		return nil, err
-	}
-	output["PasoNombre"], err = json.Marshal(r.PasoNombre)
-	if err != nil {
-		return nil, err
-	}
-	output["PasoId"], err = json.Marshal(r.PasoId)
+	output["TimeStamp"], err = json.Marshal(r.TimeStamp)
 	if err != nil {
 		return nil, err
 	}
@@ -228,10 +257,6 @@ func (r OnboardingClienteMigratedEvent) MarshalJSON() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	output["UsuarioEmail"], err = json.Marshal(r.UsuarioEmail)
-	if err != nil {
-		return nil, err
-	}
 	output["TipoClienteAnterior"], err = json.Marshal(r.TipoClienteAnterior)
 	if err != nil {
 		return nil, err
@@ -240,7 +265,23 @@ func (r OnboardingClienteMigratedEvent) MarshalJSON() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	output["FechaMigracion"], err = json.Marshal(r.FechaMigracion)
+	output["Origen"], err = json.Marshal(r.Origen)
+	if err != nil {
+		return nil, err
+	}
+	output["Emprendimiento"], err = json.Marshal(r.Emprendimiento)
+	if err != nil {
+		return nil, err
+	}
+	output["Cuit"], err = json.Marshal(r.Cuit)
+	if err != nil {
+		return nil, err
+	}
+	output["UsuarioIndicoNoTenerCUIT"], err = json.Marshal(r.UsuarioIndicoNoTenerCUIT)
+	if err != nil {
+		return nil, err
+	}
+	output["Documento"], err = json.Marshal(r.Documento)
 	if err != nil {
 		return nil, err
 	}
@@ -255,46 +296,18 @@ func (r *OnboardingClienteMigratedEvent) UnmarshalJSON(data []byte) error {
 
 	var val json.RawMessage
 	val = func() json.RawMessage {
-		if v, ok := fields["OcurridoEn"]; ok {
+		if v, ok := fields["TimeStamp"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.OcurridoEn); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.TimeStamp); err != nil {
 			return err
 		}
 	} else {
-		return fmt.Errorf("no value specified for OcurridoEn")
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["PasoNombre"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.PasoNombre); err != nil {
-			return err
-		}
-	} else {
-		return fmt.Errorf("no value specified for PasoNombre")
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["PasoId"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.PasoId); err != nil {
-			return err
-		}
-	} else {
-		return fmt.Errorf("no value specified for PasoId")
+		return fmt.Errorf("no value specified for TimeStamp")
 	}
 	val = func() json.RawMessage {
 		if v, ok := fields["ClienteId"]; ok {
@@ -325,20 +338,6 @@ func (r *OnboardingClienteMigratedEvent) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("no value specified for UsuarioId")
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["UsuarioEmail"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.UsuarioEmail); err != nil {
-			return err
-		}
-	} else {
-		return fmt.Errorf("no value specified for UsuarioEmail")
-	}
-	val = func() json.RawMessage {
 		if v, ok := fields["TipoClienteAnterior"]; ok {
 			return v
 		}
@@ -367,18 +366,82 @@ func (r *OnboardingClienteMigratedEvent) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("no value specified for TipoClienteNuevo")
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["FechaMigracion"]; ok {
+		if v, ok := fields["Origen"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.FechaMigracion); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.Origen); err != nil {
 			return err
 		}
 	} else {
-		return fmt.Errorf("no value specified for FechaMigracion")
+		r.Origen = NewUnionNullOrigenIntegracion()
+
+		r.Origen = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Emprendimiento"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Emprendimiento); err != nil {
+			return err
+		}
+	} else {
+		r.Emprendimiento = NewUnionNullOnboardingEmprendimiento()
+
+		r.Emprendimiento = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Cuit"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Cuit); err != nil {
+			return err
+		}
+	} else {
+		r.Cuit = NewUnionNullString()
+
+		r.Cuit = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["UsuarioIndicoNoTenerCUIT"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.UsuarioIndicoNoTenerCUIT); err != nil {
+			return err
+		}
+	} else {
+		r.UsuarioIndicoNoTenerCUIT = false
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Documento"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Documento); err != nil {
+			return err
+		}
+	} else {
+		r.Documento = NewUnionNullString()
+
+		r.Documento = nil
 	}
 	return nil
 }

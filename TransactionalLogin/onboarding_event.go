@@ -20,34 +20,16 @@ var _ = fmt.Printf
 type OnboardingEvent struct {
 	ClienteCreado *UnionNullOnboardingClienteCreatedEvent `json:"ClienteCreado"`
 
-	DireccionCompleted *UnionNullOnboardingDireccionCompletedEvent `json:"DireccionCompleted"`
-
-	EmprendimientoCompleted *UnionNullOnboardingEmprendimientoCompletedEvent `json:"EmprendimientoCompleted"`
-
-	CuitCompleted *UnionNullOnboardingCuitCompletedEvent `json:"CuitCompleted"`
-
-	TelefonoCompleted *UnionNullOnboardingTelefonoCompletedEvent `json:"TelefonoCompleted"`
-
-	DniCompleted *UnionNullOnboardingDniCompletedEvent `json:"DniCompleted"`
-
-	InvitacionColaboradorAccepted *UnionNullOnboardingInvitacionColaboradorAcceptedEvent `json:"InvitacionColaboradorAccepted"`
-
 	ClienteMigrated *UnionNullOnboardingClienteMigratedEvent `json:"ClienteMigrated"`
 
 	OnboardingCompleted *UnionNullOnboardingFinishedEvent `json:"OnboardingCompleted"`
 }
 
-const OnboardingEventAvroCRC64Fingerprint = "1\x00\xd9\v\x8b\xb1L\x9a"
+const OnboardingEventAvroCRC64Fingerprint = "\x1e`\x154\xf1\x9f,\xc8"
 
 func NewOnboardingEvent() OnboardingEvent {
 	r := OnboardingEvent{}
 	r.ClienteCreado = nil
-	r.DireccionCompleted = nil
-	r.EmprendimientoCompleted = nil
-	r.CuitCompleted = nil
-	r.TelefonoCompleted = nil
-	r.DniCompleted = nil
-	r.InvitacionColaboradorAccepted = nil
 	r.ClienteMigrated = nil
 	r.OnboardingCompleted = nil
 	return r
@@ -82,30 +64,6 @@ func writeOnboardingEvent(r OnboardingEvent, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	err = writeUnionNullOnboardingDireccionCompletedEvent(r.DireccionCompleted, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullOnboardingEmprendimientoCompletedEvent(r.EmprendimientoCompleted, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullOnboardingCuitCompletedEvent(r.CuitCompleted, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullOnboardingTelefonoCompletedEvent(r.TelefonoCompleted, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullOnboardingDniCompletedEvent(r.DniCompleted, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullOnboardingInvitacionColaboradorAcceptedEvent(r.InvitacionColaboradorAccepted, w)
-	if err != nil {
-		return err
-	}
 	err = writeUnionNullOnboardingClienteMigratedEvent(r.ClienteMigrated, w)
 	if err != nil {
 		return err
@@ -122,7 +80,7 @@ func (r OnboardingEvent) Serialize(w io.Writer) error {
 }
 
 func (r OnboardingEvent) Schema() string {
-	return "{\"fields\":[{\"default\":null,\"name\":\"ClienteCreado\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"OnboardingClienteCreatedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"DireccionCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]},{\"name\":\"Localidad\",\"type\":\"string\"},{\"name\":\"Provincia\",\"type\":\"string\"},{\"name\":\"CodigoPostal\",\"type\":\"string\"},{\"name\":\"Pais\",\"type\":\"string\"},{\"name\":\"Calle\",\"type\":\"string\"},{\"name\":\"Numero\",\"type\":\"string\"}],\"name\":\"OnboardingDireccionCompletedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"EmprendimientoCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"NombreEmprendimiento\",\"type\":\"string\"},{\"name\":\"ActividadId\",\"type\":\"int\"},{\"name\":\"CanalesVenta\",\"type\":{\"items\":{\"fields\":[{\"name\":\"CanalVentaId\",\"type\":\"int\"},{\"name\":\"NombreCanalVenta\",\"type\":\"string\"},{\"name\":\"IntegracionId\",\"type\":[\"null\",\"int\"]}],\"name\":\"CanalVentaItem\",\"type\":\"record\"},\"type\":\"array\"}}],\"name\":\"OnboardingEmprendimientoCompletedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"CuitCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"Cuit\",\"type\":[\"null\",\"string\"]},{\"name\":\"UsuarioIndicoNoTenerCUIT\",\"type\":\"boolean\"}],\"name\":\"OnboardingCuitCompletedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"TelefonoCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"TelefonoNumero\",\"type\":\"string\"},{\"name\":\"TelefonoCodigoArea\",\"type\":\"string\"}],\"name\":\"OnboardingTelefonoCompletedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"DniCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"DocumentoNumero\",\"type\":\"string\"}],\"name\":\"OnboardingDniCompletedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"InvitacionColaboradorAccepted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"ColaboradorUsuarioId\",\"type\":\"string\"},{\"name\":\"ColaboradorUsuarioEmail\",\"type\":\"string\"}],\"name\":\"OnboardingInvitacionColaboradorAcceptedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"ClienteMigrated\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoClienteAnterior\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"TipoClienteNuevo\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"FechaMigracion\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}}],\"name\":\"OnboardingClienteMigratedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"OnboardingCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.PasoNombre\"},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"TipoCliente\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"EnviosMensuales\",\"type\":[\"null\",\"int\"]}],\"name\":\"OnboardingFinishedEvent\",\"type\":\"record\"}]}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"default\":null,\"name\":\"ClienteCreado\",\"type\":[\"null\",{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"OnboardingClienteCreatedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"ClienteMigrated\",\"type\":[\"null\",{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"TipoClienteAnterior\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"TipoClienteNuevo\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"default\":null,\"name\":\"Origen\",\"type\":[\"null\",{\"name\":\"OrigenIntegracion\",\"symbols\":[\"Andreani\",\"TiendaNube\"],\"type\":\"enum\"}]},{\"default\":null,\"name\":\"Emprendimiento\",\"type\":[\"null\",{\"fields\":[{\"name\":\"NombreEmprendimiento\",\"type\":\"string\"},{\"name\":\"ActividadId\",\"type\":\"int\"},{\"name\":\"CanalesVenta\",\"type\":{\"items\":{\"fields\":[{\"name\":\"CanalVentaId\",\"type\":\"int\"},{\"name\":\"NombreCanalVenta\",\"type\":\"string\"},{\"name\":\"IntegracionId\",\"type\":[\"null\",\"int\"]}],\"name\":\"CanalVentaItem\",\"type\":\"record\"},\"type\":\"array\"}}],\"name\":\"OnboardingEmprendimiento\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"Cuit\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"UsuarioIndicoNoTenerCUIT\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"Documento\",\"type\":[\"null\",\"string\"]}],\"name\":\"OnboardingClienteMigratedEvent\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"OnboardingCompleted\",\"type\":[\"null\",{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"Origen\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OrigenIntegracion\"]},{\"name\":\"TipoCliente\",\"type\":\"Andreani.TransactionalLogin.Events.Onboarding.TipoCliente\"},{\"name\":\"EnviosMensuales\",\"type\":[\"null\",\"int\"]},{\"default\":null,\"name\":\"Direccion\",\"type\":[\"null\",{\"fields\":[{\"name\":\"Localidad\",\"type\":\"string\"},{\"name\":\"Provincia\",\"type\":\"string\"},{\"name\":\"CodigoPostal\",\"type\":\"string\"},{\"name\":\"Pais\",\"type\":\"string\"},{\"name\":\"Calle\",\"type\":\"string\"},{\"name\":\"Numero\",\"type\":\"string\"}],\"name\":\"OnboardingDireccion\",\"type\":\"record\"}]},{\"default\":null,\"name\":\"Emprendimiento\",\"type\":[\"null\",\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingEmprendimiento\"]},{\"default\":null,\"name\":\"Cuit\",\"type\":[\"null\",\"string\"]},{\"default\":false,\"name\":\"UsuarioIndicoNoTenerCUIT\",\"type\":\"boolean\"},{\"default\":null,\"name\":\"TelefonoNumero\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"TelefonoCodigoArea\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Documento\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"InvitacionColaborador\",\"type\":[\"null\",\"string\"]}],\"name\":\"OnboardingFinishedEvent\",\"type\":\"record\"}]}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingEvent\",\"type\":\"record\"}"
 }
 
 func (r OnboardingEvent) SchemaName() string {
@@ -145,34 +103,10 @@ func (r *OnboardingEvent) Get(i int) types.Field {
 
 		return r.ClienteCreado
 	case 1:
-		r.DireccionCompleted = NewUnionNullOnboardingDireccionCompletedEvent()
-
-		return r.DireccionCompleted
-	case 2:
-		r.EmprendimientoCompleted = NewUnionNullOnboardingEmprendimientoCompletedEvent()
-
-		return r.EmprendimientoCompleted
-	case 3:
-		r.CuitCompleted = NewUnionNullOnboardingCuitCompletedEvent()
-
-		return r.CuitCompleted
-	case 4:
-		r.TelefonoCompleted = NewUnionNullOnboardingTelefonoCompletedEvent()
-
-		return r.TelefonoCompleted
-	case 5:
-		r.DniCompleted = NewUnionNullOnboardingDniCompletedEvent()
-
-		return r.DniCompleted
-	case 6:
-		r.InvitacionColaboradorAccepted = NewUnionNullOnboardingInvitacionColaboradorAcceptedEvent()
-
-		return r.InvitacionColaboradorAccepted
-	case 7:
 		r.ClienteMigrated = NewUnionNullOnboardingClienteMigratedEvent()
 
 		return r.ClienteMigrated
-	case 8:
+	case 2:
 		r.OnboardingCompleted = NewUnionNullOnboardingFinishedEvent()
 
 		return r.OnboardingCompleted
@@ -186,27 +120,9 @@ func (r *OnboardingEvent) SetDefault(i int) {
 		r.ClienteCreado = nil
 		return
 	case 1:
-		r.DireccionCompleted = nil
-		return
-	case 2:
-		r.EmprendimientoCompleted = nil
-		return
-	case 3:
-		r.CuitCompleted = nil
-		return
-	case 4:
-		r.TelefonoCompleted = nil
-		return
-	case 5:
-		r.DniCompleted = nil
-		return
-	case 6:
-		r.InvitacionColaboradorAccepted = nil
-		return
-	case 7:
 		r.ClienteMigrated = nil
 		return
-	case 8:
+	case 2:
 		r.OnboardingCompleted = nil
 		return
 	}
@@ -219,27 +135,9 @@ func (r *OnboardingEvent) NullField(i int) {
 		r.ClienteCreado = nil
 		return
 	case 1:
-		r.DireccionCompleted = nil
-		return
-	case 2:
-		r.EmprendimientoCompleted = nil
-		return
-	case 3:
-		r.CuitCompleted = nil
-		return
-	case 4:
-		r.TelefonoCompleted = nil
-		return
-	case 5:
-		r.DniCompleted = nil
-		return
-	case 6:
-		r.InvitacionColaboradorAccepted = nil
-		return
-	case 7:
 		r.ClienteMigrated = nil
 		return
-	case 8:
+	case 2:
 		r.OnboardingCompleted = nil
 		return
 	}
@@ -259,30 +157,6 @@ func (r OnboardingEvent) MarshalJSON() ([]byte, error) {
 	var err error
 	output := make(map[string]json.RawMessage)
 	output["ClienteCreado"], err = json.Marshal(r.ClienteCreado)
-	if err != nil {
-		return nil, err
-	}
-	output["DireccionCompleted"], err = json.Marshal(r.DireccionCompleted)
-	if err != nil {
-		return nil, err
-	}
-	output["EmprendimientoCompleted"], err = json.Marshal(r.EmprendimientoCompleted)
-	if err != nil {
-		return nil, err
-	}
-	output["CuitCompleted"], err = json.Marshal(r.CuitCompleted)
-	if err != nil {
-		return nil, err
-	}
-	output["TelefonoCompleted"], err = json.Marshal(r.TelefonoCompleted)
-	if err != nil {
-		return nil, err
-	}
-	output["DniCompleted"], err = json.Marshal(r.DniCompleted)
-	if err != nil {
-		return nil, err
-	}
-	output["InvitacionColaboradorAccepted"], err = json.Marshal(r.InvitacionColaboradorAccepted)
 	if err != nil {
 		return nil, err
 	}
@@ -319,102 +193,6 @@ func (r *OnboardingEvent) UnmarshalJSON(data []byte) error {
 		r.ClienteCreado = NewUnionNullOnboardingClienteCreatedEvent()
 
 		r.ClienteCreado = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["DireccionCompleted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DireccionCompleted); err != nil {
-			return err
-		}
-	} else {
-		r.DireccionCompleted = NewUnionNullOnboardingDireccionCompletedEvent()
-
-		r.DireccionCompleted = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["EmprendimientoCompleted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.EmprendimientoCompleted); err != nil {
-			return err
-		}
-	} else {
-		r.EmprendimientoCompleted = NewUnionNullOnboardingEmprendimientoCompletedEvent()
-
-		r.EmprendimientoCompleted = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["CuitCompleted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.CuitCompleted); err != nil {
-			return err
-		}
-	} else {
-		r.CuitCompleted = NewUnionNullOnboardingCuitCompletedEvent()
-
-		r.CuitCompleted = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["TelefonoCompleted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.TelefonoCompleted); err != nil {
-			return err
-		}
-	} else {
-		r.TelefonoCompleted = NewUnionNullOnboardingTelefonoCompletedEvent()
-
-		r.TelefonoCompleted = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["DniCompleted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DniCompleted); err != nil {
-			return err
-		}
-	} else {
-		r.DniCompleted = NewUnionNullOnboardingDniCompletedEvent()
-
-		r.DniCompleted = nil
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["InvitacionColaboradorAccepted"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.InvitacionColaboradorAccepted); err != nil {
-			return err
-		}
-	} else {
-		r.InvitacionColaboradorAccepted = NewUnionNullOnboardingInvitacionColaboradorAcceptedEvent()
-
-		r.InvitacionColaboradorAccepted = nil
 	}
 	val = func() json.RawMessage {
 		if v, ok := fields["ClienteMigrated"]; ok {

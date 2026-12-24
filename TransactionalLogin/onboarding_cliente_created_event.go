@@ -18,11 +18,7 @@ import (
 var _ = fmt.Printf
 
 type OnboardingClienteCreatedEvent struct {
-	OcurridoEn int64 `json:"OcurridoEn"`
-
-	PasoNombre PasoNombre `json:"PasoNombre"`
-
-	PasoId *UnionNullInt `json:"PasoId"`
+	TimeStamp int64 `json:"TimeStamp"`
 
 	ClienteId string `json:"ClienteId"`
 
@@ -33,7 +29,7 @@ type OnboardingClienteCreatedEvent struct {
 	TipoCliente TipoCliente `json:"TipoCliente"`
 }
 
-const OnboardingClienteCreatedEventAvroCRC64Fingerprint = "\xd1\x15&b\xf4\b\xd3\n"
+const OnboardingClienteCreatedEventAvroCRC64Fingerprint = "x\x99\xc1\xde\xf0\xcb.&"
 
 func NewOnboardingClienteCreatedEvent() OnboardingClienteCreatedEvent {
 	r := OnboardingClienteCreatedEvent{}
@@ -65,15 +61,7 @@ func DeserializeOnboardingClienteCreatedEventFromSchema(r io.Reader, schema stri
 
 func writeOnboardingClienteCreatedEvent(r OnboardingClienteCreatedEvent, w io.Writer) error {
 	var err error
-	err = vm.WriteLong(r.OcurridoEn, w)
-	if err != nil {
-		return err
-	}
-	err = writePasoNombre(r.PasoNombre, w)
-	if err != nil {
-		return err
-	}
-	err = writeUnionNullInt(r.PasoId, w)
+	err = vm.WriteLong(r.TimeStamp, w)
 	if err != nil {
 		return err
 	}
@@ -101,7 +89,7 @@ func (r OnboardingClienteCreatedEvent) Serialize(w io.Writer) error {
 }
 
 func (r OnboardingClienteCreatedEvent) Schema() string {
-	return "{\"fields\":[{\"name\":\"OcurridoEn\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"PasoNombre\",\"type\":{\"name\":\"PasoNombre\",\"symbols\":[\"Comienzo\",\"Direccion\",\"Emprendimiento\",\"Documento\",\"Cuit\",\"Telefono\",\"InvitacionColaborador\",\"Migrado\",\"Finalizado\"],\"type\":\"enum\"}},{\"name\":\"PasoId\",\"type\":[\"null\",\"int\"]},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingClienteCreatedEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"TimeStamp\",\"type\":{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}},{\"name\":\"ClienteId\",\"type\":\"string\"},{\"name\":\"UsuarioId\",\"type\":\"string\"},{\"name\":\"UsuarioEmail\",\"type\":\"string\"},{\"name\":\"TipoCliente\",\"type\":{\"name\":\"TipoCliente\",\"symbols\":[\"Nuevo\",\"Persona\",\"PyME\",\"MiddleMarket\",\"Corporativo\"],\"type\":\"enum\"}}],\"name\":\"Andreani.TransactionalLogin.Events.Onboarding.OnboardingClienteCreatedEvent\",\"type\":\"record\"}"
 }
 
 func (r OnboardingClienteCreatedEvent) SchemaName() string {
@@ -120,35 +108,26 @@ func (_ OnboardingClienteCreatedEvent) SetUnionElem(v int64) { panic("Unsupporte
 func (r *OnboardingClienteCreatedEvent) Get(i int) types.Field {
 	switch i {
 	case 0:
-		w := types.Long{Target: &r.OcurridoEn}
+		w := types.Long{Target: &r.TimeStamp}
 
 		return w
 
 	case 1:
-		w := PasoNombreWrapper{Target: &r.PasoNombre}
-
-		return w
-
-	case 2:
-		r.PasoId = NewUnionNullInt()
-
-		return r.PasoId
-	case 3:
 		w := types.String{Target: &r.ClienteId}
 
 		return w
 
-	case 4:
+	case 2:
 		w := types.String{Target: &r.UsuarioId}
 
 		return w
 
-	case 5:
+	case 3:
 		w := types.String{Target: &r.UsuarioEmail}
 
 		return w
 
-	case 6:
+	case 4:
 		w := TipoClienteWrapper{Target: &r.TipoCliente}
 
 		return w
@@ -165,9 +144,6 @@ func (r *OnboardingClienteCreatedEvent) SetDefault(i int) {
 
 func (r *OnboardingClienteCreatedEvent) NullField(i int) {
 	switch i {
-	case 2:
-		r.PasoId = nil
-		return
 	}
 	panic("Not a nullable field index")
 }
@@ -186,15 +162,7 @@ func (_ OnboardingClienteCreatedEvent) AvroCRC64Fingerprint() []byte {
 func (r OnboardingClienteCreatedEvent) MarshalJSON() ([]byte, error) {
 	var err error
 	output := make(map[string]json.RawMessage)
-	output["OcurridoEn"], err = json.Marshal(r.OcurridoEn)
-	if err != nil {
-		return nil, err
-	}
-	output["PasoNombre"], err = json.Marshal(r.PasoNombre)
-	if err != nil {
-		return nil, err
-	}
-	output["PasoId"], err = json.Marshal(r.PasoId)
+	output["TimeStamp"], err = json.Marshal(r.TimeStamp)
 	if err != nil {
 		return nil, err
 	}
@@ -225,46 +193,18 @@ func (r *OnboardingClienteCreatedEvent) UnmarshalJSON(data []byte) error {
 
 	var val json.RawMessage
 	val = func() json.RawMessage {
-		if v, ok := fields["OcurridoEn"]; ok {
+		if v, ok := fields["TimeStamp"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.OcurridoEn); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.TimeStamp); err != nil {
 			return err
 		}
 	} else {
-		return fmt.Errorf("no value specified for OcurridoEn")
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["PasoNombre"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.PasoNombre); err != nil {
-			return err
-		}
-	} else {
-		return fmt.Errorf("no value specified for PasoNombre")
-	}
-	val = func() json.RawMessage {
-		if v, ok := fields["PasoId"]; ok {
-			return v
-		}
-		return nil
-	}()
-
-	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.PasoId); err != nil {
-			return err
-		}
-	} else {
-		return fmt.Errorf("no value specified for PasoId")
+		return fmt.Errorf("no value specified for TimeStamp")
 	}
 	val = func() json.RawMessage {
 		if v, ok := fields["ClienteId"]; ok {
