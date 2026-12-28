@@ -33,9 +33,17 @@ type RespuestasPreonboarding struct {
 	IdOrigen *UnionNullString `json:"IdOrigen"`
 
 	DescripcionOrigen *UnionNullString `json:"DescripcionOrigen"`
+
+	IdRta *UnionNullInt `json:"IdRta"`
+
+	FechaUtc *UnionNullString `json:"FechaUtc"`
+
+	EsBorrador *UnionNullBool `json:"EsBorrador"`
+
+	Respuestas *UnionNullArrayRespuestaCampoFormulario `json:"Respuestas"`
 }
 
-const RespuestasPreonboardingAvroCRC64Fingerprint = "\xf2}\xa5\xce\xc2\x16\xb1'"
+const RespuestasPreonboardingAvroCRC64Fingerprint = "\xa9\xeb@\xc2<\x94V\x05"
 
 func NewRespuestasPreonboarding() RespuestasPreonboarding {
 	r := RespuestasPreonboarding{}
@@ -47,6 +55,10 @@ func NewRespuestasPreonboarding() RespuestasPreonboarding {
 	r.Mail = nil
 	r.IdOrigen = nil
 	r.DescripcionOrigen = nil
+	r.IdRta = nil
+	r.FechaUtc = nil
+	r.EsBorrador = nil
+	r.Respuestas = nil
 	return r
 }
 
@@ -107,6 +119,22 @@ func writeRespuestasPreonboarding(r RespuestasPreonboarding, w io.Writer) error 
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullInt(r.IdRta, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.FechaUtc, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullBool(r.EsBorrador, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullArrayRespuestaCampoFormulario(r.Respuestas, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -115,7 +143,7 @@ func (r RespuestasPreonboarding) Serialize(w io.Writer) error {
 }
 
 func (r RespuestasPreonboarding) Schema() string {
-	return "{\"fields\":[{\"default\":null,\"name\":\"IdFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"TituloFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Mail\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"DescripcionOrigen\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestasPreonboarding\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"default\":null,\"name\":\"IdFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"TituloFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Mail\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"DescripcionOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdRta\",\"type\":[\"null\",\"int\"]},{\"default\":null,\"name\":\"FechaUtc\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"EsBorrador\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"Respuestas\",\"type\":[\"null\",{\"items\":{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]}],\"name\":\"RespuestaCampoFormulario\",\"type\":\"record\"},\"type\":\"array\"}]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestasPreonboarding\",\"type\":\"record\"}"
 }
 
 func (r RespuestasPreonboarding) SchemaName() string {
@@ -165,6 +193,22 @@ func (r *RespuestasPreonboarding) Get(i int) types.Field {
 		r.DescripcionOrigen = NewUnionNullString()
 
 		return r.DescripcionOrigen
+	case 8:
+		r.IdRta = NewUnionNullInt()
+
+		return r.IdRta
+	case 9:
+		r.FechaUtc = NewUnionNullString()
+
+		return r.FechaUtc
+	case 10:
+		r.EsBorrador = NewUnionNullBool()
+
+		return r.EsBorrador
+	case 11:
+		r.Respuestas = NewUnionNullArrayRespuestaCampoFormulario()
+
+		return r.Respuestas
 	}
 	panic("Unknown field index")
 }
@@ -195,6 +239,18 @@ func (r *RespuestasPreonboarding) SetDefault(i int) {
 	case 7:
 		r.DescripcionOrigen = nil
 		return
+	case 8:
+		r.IdRta = nil
+		return
+	case 9:
+		r.FechaUtc = nil
+		return
+	case 10:
+		r.EsBorrador = nil
+		return
+	case 11:
+		r.Respuestas = nil
+		return
 	}
 	panic("Unknown field index")
 }
@@ -224,6 +280,18 @@ func (r *RespuestasPreonboarding) NullField(i int) {
 		return
 	case 7:
 		r.DescripcionOrigen = nil
+		return
+	case 8:
+		r.IdRta = nil
+		return
+	case 9:
+		r.FechaUtc = nil
+		return
+	case 10:
+		r.EsBorrador = nil
+		return
+	case 11:
+		r.Respuestas = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -270,6 +338,22 @@ func (r RespuestasPreonboarding) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["DescripcionOrigen"], err = json.Marshal(r.DescripcionOrigen)
+	if err != nil {
+		return nil, err
+	}
+	output["IdRta"], err = json.Marshal(r.IdRta)
+	if err != nil {
+		return nil, err
+	}
+	output["FechaUtc"], err = json.Marshal(r.FechaUtc)
+	if err != nil {
+		return nil, err
+	}
+	output["EsBorrador"], err = json.Marshal(r.EsBorrador)
+	if err != nil {
+		return nil, err
+	}
+	output["Respuestas"], err = json.Marshal(r.Respuestas)
 	if err != nil {
 		return nil, err
 	}
@@ -410,6 +494,70 @@ func (r *RespuestasPreonboarding) UnmarshalJSON(data []byte) error {
 		r.DescripcionOrigen = NewUnionNullString()
 
 		r.DescripcionOrigen = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["IdRta"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.IdRta); err != nil {
+			return err
+		}
+	} else {
+		r.IdRta = NewUnionNullInt()
+
+		r.IdRta = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["FechaUtc"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.FechaUtc); err != nil {
+			return err
+		}
+	} else {
+		r.FechaUtc = NewUnionNullString()
+
+		r.FechaUtc = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["EsBorrador"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.EsBorrador); err != nil {
+			return err
+		}
+	} else {
+		r.EsBorrador = NewUnionNullBool()
+
+		r.EsBorrador = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Respuestas"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Respuestas); err != nil {
+			return err
+		}
+	} else {
+		r.Respuestas = NewUnionNullArrayRespuestaCampoFormulario()
+
+		r.Respuestas = nil
 	}
 	return nil
 }
