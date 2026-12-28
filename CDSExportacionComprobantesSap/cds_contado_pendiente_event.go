@@ -41,7 +41,7 @@ type CDSContadoPendienteEvent struct {
 	LugarDePago string `json:"LugarDePago"`
 }
 
-const CDSContadoPendienteEventAvroCRC64Fingerprint = "ĺ&\xe0\xcap\xb9G"
+const CDSContadoPendienteEventAvroCRC64Fingerprint = "AXSϴi\x80\xbc"
 
 func NewCDSContadoPendienteEvent() CDSContadoPendienteEvent {
 	r := CDSContadoPendienteEvent{}
@@ -125,11 +125,11 @@ func (r CDSContadoPendienteEvent) Serialize(w io.Writer) error {
 }
 
 func (r CDSContadoPendienteEvent) Schema() string {
-	return "{\"fields\":[{\"name\":\"Identificador\",\"type\":\"string\"},{\"name\":\"NumeroEnvio\",\"type\":\"string\"},{\"name\":\"CuentaCDS\",\"type\":\"string\"},{\"name\":\"ClienteSAP\",\"type\":\"string\"},{\"name\":\"OrganizacionCuit\",\"type\":\"string\"},{\"name\":\"TipoComprobante\",\"type\":\"string\"},{\"name\":\"Comprobante\",\"type\":\"string\"},{\"name\":\"FechaComprobante\",\"type\":\"string\"},{\"name\":\"ImporteComprobante\",\"type\":\"int\"},{\"name\":\"UrlComprobante\",\"type\":\"string\"},{\"name\":\"LugarDePago\",\"type\":\"string\"}],\"name\":\"Andreani.CDSContadoPendiente.Events.Record.CDSContadoPendienteEvent\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"Identificador\",\"type\":\"string\"},{\"name\":\"NumeroEnvio\",\"type\":\"string\"},{\"name\":\"CuentaCDS\",\"type\":\"string\"},{\"name\":\"ClienteSAP\",\"type\":\"string\"},{\"name\":\"OrganizacionCuit\",\"type\":\"string\"},{\"name\":\"TipoComprobante\",\"type\":\"string\"},{\"name\":\"Comprobante\",\"type\":\"string\"},{\"name\":\"FechaComprobante\",\"type\":\"string\"},{\"name\":\"ImporteComprobante\",\"type\":\"int\"},{\"name\":\"UrlComprobante\",\"type\":\"string\"},{\"name\":\"LugarDePago\",\"type\":\"string\"}],\"name\":\"Andreani.CDSExportacionComprobantesSap.Events.Record.CDSContadoPendienteEvent\",\"type\":\"record\"}"
 }
 
 func (r CDSContadoPendienteEvent) SchemaName() string {
-	return "Andreani.CDSContadoPendiente.Events.Record.CDSContadoPendienteEvent"
+	return "Andreani.CDSExportacionComprobantesSap.Events.Record.CDSContadoPendienteEvent"
 }
 
 func (_ CDSContadoPendienteEvent) SetBoolean(v bool)    { panic("Unsupported operation") }
