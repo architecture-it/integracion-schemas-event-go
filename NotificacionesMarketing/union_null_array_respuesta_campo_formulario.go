@@ -84,7 +84,7 @@ func DeserializeUnionNullArrayRespuestaCampoFormularioFromSchema(r io.Reader, sc
 }
 
 func (r *UnionNullArrayRespuestaCampoFormulario) Schema() string {
-	return "[\"null\",{\"items\":{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]}],\"name\":\"RespuestaCampoFormulario\",\"type\":\"record\"},\"type\":\"array\"}]"
+	return "[\"null\",{\"items\":{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Etiqueta\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"doc\":\"Nombre del tipo de campo: Texto, Email, Telefono, Dni, etc.\",\"name\":\"TipoCampo\",\"type\":[\"null\",\"string\"]}],\"name\":\"RespuestaCampoFormulario\",\"type\":\"record\"},\"type\":\"array\"}]"
 }
 
 func (_ *UnionNullArrayRespuestaCampoFormulario) SetBoolean(v bool)   { panic("Unsupported operation") }

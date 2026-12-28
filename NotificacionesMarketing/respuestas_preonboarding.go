@@ -43,7 +43,7 @@ type RespuestasPreonboarding struct {
 	Respuestas *UnionNullArrayRespuestaCampoFormulario `json:"Respuestas"`
 }
 
-const RespuestasPreonboardingAvroCRC64Fingerprint = "\xa9\xeb@\xc2<\x94V\x05"
+const RespuestasPreonboardingAvroCRC64Fingerprint = "\u07fb{@\x00x\x9e\x17"
 
 func NewRespuestasPreonboarding() RespuestasPreonboarding {
 	r := RespuestasPreonboarding{}
@@ -143,7 +143,7 @@ func (r RespuestasPreonboarding) Serialize(w io.Writer) error {
 }
 
 func (r RespuestasPreonboarding) Schema() string {
-	return "{\"fields\":[{\"default\":null,\"name\":\"IdFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"TituloFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Mail\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"DescripcionOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdRta\",\"type\":[\"null\",\"int\"]},{\"default\":null,\"name\":\"FechaUtc\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"EsBorrador\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"Respuestas\",\"type\":[\"null\",{\"items\":{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]}],\"name\":\"RespuestaCampoFormulario\",\"type\":\"record\"},\"type\":\"array\"}]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestasPreonboarding\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"default\":null,\"name\":\"IdFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"TituloFormulario\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Nombre\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Apellido\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Telefono\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Mail\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"DescripcionOrigen\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"IdRta\",\"type\":[\"null\",\"int\"]},{\"default\":null,\"name\":\"FechaUtc\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"EsBorrador\",\"type\":[\"null\",\"boolean\"]},{\"default\":null,\"name\":\"Respuestas\",\"type\":[\"null\",{\"items\":{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Etiqueta\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"doc\":\"Nombre del tipo de campo: Texto, Email, Telefono, Dni, etc.\",\"name\":\"TipoCampo\",\"type\":[\"null\",\"string\"]}],\"name\":\"RespuestaCampoFormulario\",\"type\":\"record\"},\"type\":\"array\"}]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestasPreonboarding\",\"type\":\"record\"}"
 }
 
 func (r RespuestasPreonboarding) SchemaName() string {

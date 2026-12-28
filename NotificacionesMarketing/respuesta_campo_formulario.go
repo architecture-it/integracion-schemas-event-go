@@ -21,14 +21,20 @@ type RespuestaCampoFormulario struct {
 	CampoId int32 `json:"CampoId"`
 
 	Valor *UnionNullString `json:"Valor"`
+
+	Etiqueta *UnionNullString `json:"Etiqueta"`
+	// Nombre del tipo de campo: Texto, Email, Telefono, Dni, etc.
+	TipoCampo *UnionNullString `json:"TipoCampo"`
 }
 
-const RespuestaCampoFormularioAvroCRC64Fingerprint = "\x8d;\x93\x99\xb1jF>"
+const RespuestaCampoFormularioAvroCRC64Fingerprint = "\x9aJ\xa2\x15\x9d\xc0O\x8c"
 
 func NewRespuestaCampoFormulario() RespuestaCampoFormulario {
 	r := RespuestaCampoFormulario{}
 	r.CampoId = 0
 	r.Valor = nil
+	r.Etiqueta = nil
+	r.TipoCampo = nil
 	return r
 }
 
@@ -65,6 +71,14 @@ func writeRespuestaCampoFormulario(r RespuestaCampoFormulario, w io.Writer) erro
 	if err != nil {
 		return err
 	}
+	err = writeUnionNullString(r.Etiqueta, w)
+	if err != nil {
+		return err
+	}
+	err = writeUnionNullString(r.TipoCampo, w)
+	if err != nil {
+		return err
+	}
 	return err
 }
 
@@ -73,7 +87,7 @@ func (r RespuestaCampoFormulario) Serialize(w io.Writer) error {
 }
 
 func (r RespuestaCampoFormulario) Schema() string {
-	return "{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestaCampoFormulario\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"default\":0,\"name\":\"CampoId\",\"type\":\"int\"},{\"default\":null,\"name\":\"Valor\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Etiqueta\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"doc\":\"Nombre del tipo de campo: Texto, Email, Telefono, Dni, etc.\",\"name\":\"TipoCampo\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.NotificacionesMarketing.Events.Record.RespuestaCampoFormulario\",\"type\":\"record\"}"
 }
 
 func (r RespuestaCampoFormulario) SchemaName() string {
@@ -100,6 +114,14 @@ func (r *RespuestaCampoFormulario) Get(i int) types.Field {
 		r.Valor = NewUnionNullString()
 
 		return r.Valor
+	case 2:
+		r.Etiqueta = NewUnionNullString()
+
+		return r.Etiqueta
+	case 3:
+		r.TipoCampo = NewUnionNullString()
+
+		return r.TipoCampo
 	}
 	panic("Unknown field index")
 }
@@ -112,6 +134,12 @@ func (r *RespuestaCampoFormulario) SetDefault(i int) {
 	case 1:
 		r.Valor = nil
 		return
+	case 2:
+		r.Etiqueta = nil
+		return
+	case 3:
+		r.TipoCampo = nil
+		return
 	}
 	panic("Unknown field index")
 }
@@ -120,6 +148,12 @@ func (r *RespuestaCampoFormulario) NullField(i int) {
 	switch i {
 	case 1:
 		r.Valor = nil
+		return
+	case 2:
+		r.Etiqueta = nil
+		return
+	case 3:
+		r.TipoCampo = nil
 		return
 	}
 	panic("Not a nullable field index")
@@ -142,6 +176,14 @@ func (r RespuestaCampoFormulario) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output["Valor"], err = json.Marshal(r.Valor)
+	if err != nil {
+		return nil, err
+	}
+	output["Etiqueta"], err = json.Marshal(r.Etiqueta)
+	if err != nil {
+		return nil, err
+	}
+	output["TipoCampo"], err = json.Marshal(r.TipoCampo)
 	if err != nil {
 		return nil, err
 	}
@@ -184,6 +226,38 @@ func (r *RespuestaCampoFormulario) UnmarshalJSON(data []byte) error {
 		r.Valor = NewUnionNullString()
 
 		r.Valor = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["Etiqueta"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.Etiqueta); err != nil {
+			return err
+		}
+	} else {
+		r.Etiqueta = NewUnionNullString()
+
+		r.Etiqueta = nil
+	}
+	val = func() json.RawMessage {
+		if v, ok := fields["TipoCampo"]; ok {
+			return v
+		}
+		return nil
+	}()
+
+	if val != nil {
+		if err := json.Unmarshal([]byte(val), &r.TipoCampo); err != nil {
+			return err
+		}
+	} else {
+		r.TipoCampo = NewUnionNullString()
+
+		r.TipoCampo = nil
 	}
 	return nil
 }
