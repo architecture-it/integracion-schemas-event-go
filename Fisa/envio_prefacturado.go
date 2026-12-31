@@ -26,13 +26,13 @@ type EnvioPrefacturado struct {
 
 	FechaPrefacturacion *UnionNullLong `json:"FechaPrefacturacion"`
 
-	DimensionPesoCliente *UnionNullFloat `json:"DimensionPesoCliente"`
+	DimensionPesoClienteGrs *UnionNullFloat `json:"DimensionPesoClienteGrs"`
 
-	DimensionVolumenCliente *UnionNullFloat `json:"DimensionVolumenCliente"`
+	DimensionVolumenClienteCm3 *UnionNullFloat `json:"DimensionVolumenClienteCm3"`
 
-	DimensionPesoAforado *UnionNullFloat `json:"DimensionPesoAforado"`
+	DimensionPesoAforadoGrs *UnionNullFloat `json:"DimensionPesoAforadoGrs"`
 
-	DimensionVolumenAforado *UnionNullFloat `json:"DimensionVolumenAforado"`
+	DimensionVolumenAforadoCm3 *UnionNullFloat `json:"DimensionVolumenAforadoCm3"`
 
 	CantidadBultos int32 `json:"CantidadBultos"`
 
@@ -43,17 +43,17 @@ type EnvioPrefacturado struct {
 	DatosAdicionales *UnionNullString `json:"DatosAdicionales"`
 }
 
-const EnvioPrefacturadoAvroCRC64Fingerprint = "\xadZZ]\xe1mj%"
+const EnvioPrefacturadoAvroCRC64Fingerprint = "\x17\x90p\x89c]\x16O"
 
 func NewEnvioPrefacturado() EnvioPrefacturado {
 	r := EnvioPrefacturado{}
 	r.Cliente = nil
 	r.Contrato = nil
 	r.FechaPrefacturacion = nil
-	r.DimensionPesoCliente = nil
-	r.DimensionVolumenCliente = nil
-	r.DimensionPesoAforado = nil
-	r.DimensionVolumenAforado = nil
+	r.DimensionPesoClienteGrs = nil
+	r.DimensionVolumenClienteCm3 = nil
+	r.DimensionPesoAforadoGrs = nil
+	r.DimensionVolumenAforadoCm3 = nil
 	r.DatosAdicionales = nil
 	return r
 }
@@ -99,19 +99,19 @@ func writeEnvioPrefacturado(r EnvioPrefacturado, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	err = writeUnionNullFloat(r.DimensionPesoCliente, w)
+	err = writeUnionNullFloat(r.DimensionPesoClienteGrs, w)
 	if err != nil {
 		return err
 	}
-	err = writeUnionNullFloat(r.DimensionVolumenCliente, w)
+	err = writeUnionNullFloat(r.DimensionVolumenClienteCm3, w)
 	if err != nil {
 		return err
 	}
-	err = writeUnionNullFloat(r.DimensionPesoAforado, w)
+	err = writeUnionNullFloat(r.DimensionPesoAforadoGrs, w)
 	if err != nil {
 		return err
 	}
-	err = writeUnionNullFloat(r.DimensionVolumenAforado, w)
+	err = writeUnionNullFloat(r.DimensionVolumenAforadoCm3, w)
 	if err != nil {
 		return err
 	}
@@ -139,7 +139,7 @@ func (r EnvioPrefacturado) Serialize(w io.Writer) error {
 }
 
 func (r EnvioPrefacturado) Schema() string {
-	return "{\"fields\":[{\"name\":\"Envio\",\"type\":\"string\"},{\"default\":null,\"name\":\"Cliente\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Contrato\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"FechaPrefacturacion\",\"type\":[\"null\",{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}]},{\"default\":null,\"name\":\"DimensionPesoCliente\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionVolumenCliente\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionPesoAforado\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionVolumenAforado\",\"type\":[\"null\",\"float\"]},{\"name\":\"CantidadBultos\",\"type\":\"int\"},{\"name\":\"MedidaUtilizada\",\"type\":\"string\"},{\"name\":\"ValorDistribucion\",\"type\":\"float\"},{\"default\":null,\"name\":\"DatosAdicionales\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.Fisa.Events.Common.EnvioPrefacturado\",\"type\":\"record\"}"
+	return "{\"fields\":[{\"name\":\"Envio\",\"type\":\"string\"},{\"default\":null,\"name\":\"Cliente\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"Contrato\",\"type\":[\"null\",\"string\"]},{\"default\":null,\"name\":\"FechaPrefacturacion\",\"type\":[\"null\",{\"logicalType\":\"timestamp-millis\",\"type\":\"long\"}]},{\"default\":null,\"name\":\"DimensionPesoClienteGrs\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionVolumenClienteCm3\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionPesoAforadoGrs\",\"type\":[\"null\",\"float\"]},{\"default\":null,\"name\":\"DimensionVolumenAforadoCm3\",\"type\":[\"null\",\"float\"]},{\"name\":\"CantidadBultos\",\"type\":\"int\"},{\"name\":\"MedidaUtilizada\",\"type\":\"string\"},{\"name\":\"ValorDistribucion\",\"type\":\"float\"},{\"default\":null,\"name\":\"DatosAdicionales\",\"type\":[\"null\",\"string\"]}],\"name\":\"Andreani.Fisa.Events.Common.EnvioPrefacturado\",\"type\":\"record\"}"
 }
 
 func (r EnvioPrefacturado) SchemaName() string {
@@ -175,21 +175,21 @@ func (r *EnvioPrefacturado) Get(i int) types.Field {
 
 		return r.FechaPrefacturacion
 	case 4:
-		r.DimensionPesoCliente = NewUnionNullFloat()
+		r.DimensionPesoClienteGrs = NewUnionNullFloat()
 
-		return r.DimensionPesoCliente
+		return r.DimensionPesoClienteGrs
 	case 5:
-		r.DimensionVolumenCliente = NewUnionNullFloat()
+		r.DimensionVolumenClienteCm3 = NewUnionNullFloat()
 
-		return r.DimensionVolumenCliente
+		return r.DimensionVolumenClienteCm3
 	case 6:
-		r.DimensionPesoAforado = NewUnionNullFloat()
+		r.DimensionPesoAforadoGrs = NewUnionNullFloat()
 
-		return r.DimensionPesoAforado
+		return r.DimensionPesoAforadoGrs
 	case 7:
-		r.DimensionVolumenAforado = NewUnionNullFloat()
+		r.DimensionVolumenAforadoCm3 = NewUnionNullFloat()
 
-		return r.DimensionVolumenAforado
+		return r.DimensionVolumenAforadoCm3
 	case 8:
 		w := types.Int{Target: &r.CantidadBultos}
 
@@ -225,16 +225,16 @@ func (r *EnvioPrefacturado) SetDefault(i int) {
 		r.FechaPrefacturacion = nil
 		return
 	case 4:
-		r.DimensionPesoCliente = nil
+		r.DimensionPesoClienteGrs = nil
 		return
 	case 5:
-		r.DimensionVolumenCliente = nil
+		r.DimensionVolumenClienteCm3 = nil
 		return
 	case 6:
-		r.DimensionPesoAforado = nil
+		r.DimensionPesoAforadoGrs = nil
 		return
 	case 7:
-		r.DimensionVolumenAforado = nil
+		r.DimensionVolumenAforadoCm3 = nil
 		return
 	case 11:
 		r.DatosAdicionales = nil
@@ -255,16 +255,16 @@ func (r *EnvioPrefacturado) NullField(i int) {
 		r.FechaPrefacturacion = nil
 		return
 	case 4:
-		r.DimensionPesoCliente = nil
+		r.DimensionPesoClienteGrs = nil
 		return
 	case 5:
-		r.DimensionVolumenCliente = nil
+		r.DimensionVolumenClienteCm3 = nil
 		return
 	case 6:
-		r.DimensionPesoAforado = nil
+		r.DimensionPesoAforadoGrs = nil
 		return
 	case 7:
-		r.DimensionVolumenAforado = nil
+		r.DimensionVolumenAforadoCm3 = nil
 		return
 	case 11:
 		r.DatosAdicionales = nil
@@ -301,19 +301,19 @@ func (r EnvioPrefacturado) MarshalJSON() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	output["DimensionPesoCliente"], err = json.Marshal(r.DimensionPesoCliente)
+	output["DimensionPesoClienteGrs"], err = json.Marshal(r.DimensionPesoClienteGrs)
 	if err != nil {
 		return nil, err
 	}
-	output["DimensionVolumenCliente"], err = json.Marshal(r.DimensionVolumenCliente)
+	output["DimensionVolumenClienteCm3"], err = json.Marshal(r.DimensionVolumenClienteCm3)
 	if err != nil {
 		return nil, err
 	}
-	output["DimensionPesoAforado"], err = json.Marshal(r.DimensionPesoAforado)
+	output["DimensionPesoAforadoGrs"], err = json.Marshal(r.DimensionPesoAforadoGrs)
 	if err != nil {
 		return nil, err
 	}
-	output["DimensionVolumenAforado"], err = json.Marshal(r.DimensionVolumenAforado)
+	output["DimensionVolumenAforadoCm3"], err = json.Marshal(r.DimensionVolumenAforadoCm3)
 	if err != nil {
 		return nil, err
 	}
@@ -406,68 +406,68 @@ func (r *EnvioPrefacturado) UnmarshalJSON(data []byte) error {
 		r.FechaPrefacturacion = nil
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["DimensionPesoCliente"]; ok {
+		if v, ok := fields["DimensionPesoClienteGrs"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DimensionPesoCliente); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.DimensionPesoClienteGrs); err != nil {
 			return err
 		}
 	} else {
-		r.DimensionPesoCliente = NewUnionNullFloat()
+		r.DimensionPesoClienteGrs = NewUnionNullFloat()
 
-		r.DimensionPesoCliente = nil
+		r.DimensionPesoClienteGrs = nil
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["DimensionVolumenCliente"]; ok {
+		if v, ok := fields["DimensionVolumenClienteCm3"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DimensionVolumenCliente); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.DimensionVolumenClienteCm3); err != nil {
 			return err
 		}
 	} else {
-		r.DimensionVolumenCliente = NewUnionNullFloat()
+		r.DimensionVolumenClienteCm3 = NewUnionNullFloat()
 
-		r.DimensionVolumenCliente = nil
+		r.DimensionVolumenClienteCm3 = nil
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["DimensionPesoAforado"]; ok {
+		if v, ok := fields["DimensionPesoAforadoGrs"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DimensionPesoAforado); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.DimensionPesoAforadoGrs); err != nil {
 			return err
 		}
 	} else {
-		r.DimensionPesoAforado = NewUnionNullFloat()
+		r.DimensionPesoAforadoGrs = NewUnionNullFloat()
 
-		r.DimensionPesoAforado = nil
+		r.DimensionPesoAforadoGrs = nil
 	}
 	val = func() json.RawMessage {
-		if v, ok := fields["DimensionVolumenAforado"]; ok {
+		if v, ok := fields["DimensionVolumenAforadoCm3"]; ok {
 			return v
 		}
 		return nil
 	}()
 
 	if val != nil {
-		if err := json.Unmarshal([]byte(val), &r.DimensionVolumenAforado); err != nil {
+		if err := json.Unmarshal([]byte(val), &r.DimensionVolumenAforadoCm3); err != nil {
 			return err
 		}
 	} else {
-		r.DimensionVolumenAforado = NewUnionNullFloat()
+		r.DimensionVolumenAforadoCm3 = NewUnionNullFloat()
 
-		r.DimensionVolumenAforado = nil
+		r.DimensionVolumenAforadoCm3 = nil
 	}
 	val = func() json.RawMessage {
 		if v, ok := fields["CantidadBultos"]; ok {
